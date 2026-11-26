@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KINGDOM VPN - Premium Network</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#100b1d;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:20px 16px;
+ background:#1b1230;
+ border-bottom:1px solid #382653;
+ display:flex;justify-content:space-between;align-items:center;
+}
+.logo{font-size:21px;font-weight:900;color:#c18aff}
+.logo span{color:white}
+.status{font-size:11px;color:#a7f3b1}
+.hero{text-align:center;padding:30px 15px 20px}
+.hero h1{font-size:27px;margin:5px}
+.hero p{color:#b6a9c8;font-size:14px}
+.network{
+ display:flex;gap:12px;padding:0 15px;margin:15px 0 25px;
+}
+.network button{
+ flex:1;padding:15px 8px;border:1px solid #493365;
+ border-radius:13px;background:#201632;color:white;
+ font-size:15px;font-weight:bold;
+}
+.network button.active{
+ background:#713bc2;border-color:#bd8cff;
+}
+.section-title{padding:0 16px;font-size:18px}
+.plans{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;padding:14px;
+}
+.card{
+ background:linear-gradient(145deg,#241735,#171020);
+ border:1px solid #493363;border-radius:17px;
+ padding:16px 13px;
+}
+.days{font-size:19px;font-weight:bold}
+.price{font-size:26px;font-weight:900;margin:12px 0;color:#d3a4ff}
+.features{font-size:12px;color:#d0c4dc;line-height:2}
+.buy{
+ display:block;width:100%;border:0;border-radius:11px;
+ padding:12px;background:#8648d5;color:white;
+ font-size:15px;font-weight:bold;margin-top:13px;
+}
+.buy:active{background:#a66bf1}
+.note{text-align:center;color:#a99ab9;font-size:12px;padding:10px}
+.contact{
+ margin:15px;background:#211632;border:1px solid #493363;
+ border-radius:15px;padding:20px;text-align:center;
+}
+.contact a{color:#d3a4ff;text-decoration:none;font-weight:bold}
+footer{text-align:center;padding:22px;color:#82748f;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">👑 KINGDOM <span>VPN</span></div>
+ <div class="status">● PREMIUM NETWORK</div>
+</header>
+
+<div class="hero">
+ <h1>Internet លឿនដូចហោះ 🚀</h1>
+ <p>សេវាកម្ម VPN ល្បឿនលឿន សម្រាប់អ្នក</p>
+ <p>Unlimited Data | Premium VPN</p>
+</div>
+
+<h3 class="section-title">📡 ជ្រើសរើសបណ្ដាញស៊ីម</h3>
+
+<div class="network">
+ <button class="active" onclick="choose('Metfone',this)">🇰🇭 Metfone</button>
+ <button onclick="choose('Cellcard',this)">🇰🇭 Cellcard</button>
+</div>
+
+<h3 class="section-title">💎 ជ្រើសរើសកញ្ចប់ VPN</h3>
+
+<div class="plans" id="plans"></div>
+
+<div class="note">
+* Unlimited Data តាមកញ្ចប់ដែលបានកំណត់
+</div>
+
+<div class="contact">
+ <h3>📞 ទំនាក់ទំនង Admin</h3>
+ <p>មានបញ្ហា ឬចង់ទិញ VPN?</p>
+ <a href="https://t.me/alexstore_2" target="_blank">
+ Telegram: @alexstore_2
+ </a>
+</div>
+
+<footer>
+© 2026 KINGDOM VPN<br>
+Premium Network Service
+</footer>
+
+<script>
+let network = "Metfone";
+
+const packages = [
+ {days:7,price:"1",riel:"4500៛"},
+ {days:15,price:"2"},
+ {days:30,price:"3"},
+ {days:60,price:"5"},
+ {days:90,price:"7"},
+ {days:120,price:"9"},
+ {days:150,price:"13"},
+ {days:365,price:"39"}
+];
+
+function choose(name,btn){
+ network=name;
+ document.querySelectorAll('.network button')
+ .forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+}
+
+const plans=document.getElementById('plans');
+
+packages.forEach(p=>{
+ const card=document.createElement('div');
+ card.className='card';
+ card.innerHTML=`
+ <div class="days">${p.days} ថ្ងៃ</div>
+ <div class="price">$${p.price}</div>
+ <div class="features">
+ ✓ Unlimited Data<br>
+ ✓ Premium VPN<br>
+ ✓ ${network}
+ ${p.riel?'<br>✓ '+p.riel:''}
+ </div>
+ <button class="buy">ទិញឥឡូវនេះ</button>
+ `;
+ card.querySelector('button').onclick=()=>{
+ const message=
+ `សួស្តី Admin ខ្ញុំចង់ទិញ KINGDOM VPN\n`+
+ `Network: ${network}\n`+
+ `Package: ${p.days} ថ្ងៃ\n`+
+ `Price: $${p.price}`+
+ (p.riel?` = ${p.riel}`:'');
+ window.open(
+ 'https://t.me/alexstore_2?text='+encodeURIComponent(message),
+ '_blank'
+ );
+ };
+ plans.appendChild(card);
+});
+</script>
+
+</body>
+  </html>
+  
